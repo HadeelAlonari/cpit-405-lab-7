@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unsplash Search – Hadeel</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <style>
+    :root { --bg:#0f1115; --card:#171a21; --text:#e8eefc; --muted:#9aa6b2; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, Arial; background:var(--bg); color:var(--text); }
+    header { padding:20px; border-bottom:1px solid #232735; position:sticky; top:0; background:var(--bg); z-index:5; }
+    h1 { margin:0 0 10px; font-size:20px; }
+    form { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    input[type="text"]{ flex:1; min-width:220px; padding:12px 14px; border-radius:12px; border:1px solid #2a3040; background:var(--card); color:var(--text); }
+    button, select{ padding:12px 14px; border-radius:12px; border:1px solid #2a3040; background:#2a3040; color:var(--text); cursor:pointer; }
+    button:disabled{ opacity:.6; cursor:not-allowed; }
+    main{ padding:20px; }
+    .grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:14px; }
+    .card{ background:var(--card); border:1px solid #232735; border-radius:14px; overflow:hidden; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+    .card img{ width:100%; height:200px; object-fit:cover; display:block; }
+    .meta{ padding:10px 12px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; align-items:center; }
+    .meta a{ color:#a7c4ff; text-decoration:none; }
+    .status{ margin:16px 0; color:var(--muted); }
+    .row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .pill{ padding:6px 10px; border-radius:999px; border:1px dashed #394055; color:#c4cbe0; font-size:12px; }
+    .footer{ text-align:center; padding:20px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Unsplash Photo Search</h1>
+    <form id="search-form">
+      <input id="q" type="text" placeholder="Try: nature, cats, jeddah, cars…" required />
+      <select id="mode" title="Request method">
+        <option value="async">Async/Await (recommended)</option>
+        <option value="promise">fetch() + Promises</option>
+        <option value="xhr">XMLHttpRequest</option>
+      </select>
+      <button id="go" type="submit">Search</button>
+      <span class="pill">/search/photos</span>
+    </form>
+    <div id="status" class="status"></div>
+    <div class="row">
+      <button id="prev">◀ Prev</button>
+      <button id="next">Next ▶</button>
+      <span id="pageInfo" class="pill"></span>
+    </div>
+  </header>
+
+  <main>
+    <section id="results" class="grid" aria-live="polite"></section>
+    <div class="footer">Built by Hadeel Alomari – Unsplash API Assignment</div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
